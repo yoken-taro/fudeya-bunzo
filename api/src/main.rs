@@ -160,6 +160,7 @@ async fn main() {
     tracing_subscriber::fmt()
         .with_target(false)
         .without_time()
+        .with_ansi(false)
         .init();
     rustls::crypto::ring::default_provider()
         .install_default()
