@@ -36,7 +36,8 @@
     .hint{font-size:13px;color:var(--soft);margin:4px 0 0}.count{float:right}.count.over{color:var(--err);font-weight:700}
     .error{font-size:14px;color:var(--err);margin:4px 0 0;font-weight:700}.error:empty{display:none}
     .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-    .turnstile{margin:8px 0 18px;min-height:65px}
+    .turnstile{margin:4px 0 14px}
+    .secondary{background:white;color:var(--accent);border:1px solid var(--accent)}.secondary:hover{background:#e6edf8}#again{margin:16px 0 0}
     button{font:inherit;font-weight:700;padding:12px 32px;border:0;border-radius:4px;background:var(--accent);color:white;cursor:pointer}button:hover{background:#244d91}button:disabled{background:#9aa3ae;cursor:wait}button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     .status{margin:18px 0 0;padding:14px 16px;border-left:3px solid;font-size:15px}.status:empty{display:none}.status.ok{border-color:var(--ok);background:#eaf7ee}.status.ng{border-color:var(--err);background:#fdecec}
     .small{font-size:14px;color:var(--soft)}ul{padding-left:1.4em;margin:8px 0 12px}li+li{margin-top:4px}
@@ -56,6 +57,7 @@
     <noscript><p>このフォームは JavaScript を使っています。JavaScript を有効にしてからご利用ください。</p></noscript>
 
     <form id="contact-form" class="card" novalidate data-api="https://api.fudeya-bunzo.com/api/v1/contact">
+      <div id="form-body">
       <fieldset>
         <legend>種別<span class="req">必須</span></legend>
         <div class="choices">
@@ -90,11 +92,14 @@
         <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <div class="turnstile cf-turnstile" data-sitekey="0x4AAAAAAGX2tRONztcBiRAT" data-action="contact" data-size="flexible"></div>
+      <p class="small">迷惑な送信を防ぐため、Cloudflare Turnstile で自動の確認をしています。確認の欄が表示されたときだけ、操作してください。</p>
+      <div class="turnstile cf-turnstile" data-sitekey="0x4AAAAAAGX2tRONztcBiRAT" data-action="contact" data-size="flexible" data-appearance="interaction-only"></div>
 
       <p class="small">送信する前に、下の「個人情報の取り扱い」をご確認ください。</p>
       <button type="submit" id="submit">送信する</button>
+      </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
+      <p id="again" hidden><button type="button" id="again-btn" class="secondary">もう1件送る</button></p>
     </form>
 
     <h2 id="privacy">個人情報の取り扱い</h2>

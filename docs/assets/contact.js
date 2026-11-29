@@ -10,6 +10,8 @@
   var status = document.getElementById("status");
   var message = form.elements.message;
   var count = document.getElementById("count");
+  var formBody = document.getElementById("form-body");
+  var again = document.getElementById("again");
   var MAX = 2000;
 
   var FIELD_ERRORS = {
@@ -87,7 +89,7 @@
       return;
     }
     if (!data["cf-turnstile-response"]) {
-      showStatus("ng", "「人間であることの確認」が終わっていません。チェック欄の表示が終わるまでお待ちください。");
+      showStatus("ng", "迷惑な送信を防ぐための確認が、まだ終わっていません。数秒待つか、確認の欄が表示されていれば操作してから、もう一度「送信する」を押してください。");
       return;
     }
 
@@ -95,6 +97,7 @@
     button.textContent = "送信しています…";
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 20000);
+    var sent = false;
 
     fetch(api, {
       method: "POST",
@@ -110,9 +113,14 @@
       })
       .then(function (r) {
         if (r.status === 200 && r.body.ok) {
+          // 送信できたら入力欄と Turnstile を隠す。ここで Turnstile をリセットすると、
+          // 短時間の再確認で「ロボットではありません」のチェックが出てしまうため、リセットしない。
+          sent = true;
           form.reset();
           updateCount();
+          formBody.hidden = true;
           showStatus("ok", "送信しました。ありがとうございます。受付番号: " + String(r.body.receipt || ""));
+          again.hidden = false;
           return;
         }
         if (r.status === 400 && Array.isArray(r.body.fields)) {
@@ -135,7 +143,13 @@
         clearTimeout(timer);
         button.disabled = false;
         button.textContent = "送信する";
-        resetTurnstile();
+        // トークンは1回しか使えないので、送り直すとき（エラーのとき）だけ取り直す
+        if (!sent) resetTurnstile();
       });
+  });
+
+  // 「もう1件送る」: ページを読み込み直して、新しい確認から始める
+  document.getElementById("again-btn").addEventListener("click", function () {
+    location.reload();
   });
 })();
