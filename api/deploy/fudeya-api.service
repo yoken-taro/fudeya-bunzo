@@ -10,6 +10,7 @@ User=fudeya_api
 Group=fudeya_api
 # 秘密情報はここにだけ置く（600 root:root。systemd が root で読んでから渡す）
 EnvironmentFile=/etc/fudeya-api/env
+Environment=PGPASSFILE=/dev/null
 ExecStart=/usr/local/bin/fudeya-api
 Restart=on-failure
 RestartSec=5
