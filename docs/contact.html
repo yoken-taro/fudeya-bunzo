@@ -92,8 +92,7 @@
         <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <p class="small">迷惑な送信を防ぐため、Cloudflare Turnstile で自動の確認をしています。確認の欄が表示されたときだけ、操作してください。</p>
-      <div class="turnstile cf-turnstile" data-sitekey="0x4AAAAAAGX2tRONztcBiRAT" data-action="contact" data-size="flexible" data-appearance="interaction-only"></div>
+      <div class="turnstile cf-turnstile" data-sitekey="0x4AAAAAAGX2tRONztcBiRAT" data-action="contact" data-size="flexible" data-appearance="interaction-only" data-callback="fudeyaTurnstileOk" data-before-interactive-callback="fudeyaTurnstileShow"></div>
 
       <p class="small">送信する前に、下の「個人情報の取り扱い」をご確認ください。</p>
       <button type="submit" id="submit">送信する</button>
@@ -113,6 +112,6 @@
   <footer><a href="./">← 筆屋文蔵のサイトへ</a><span>ご意見・ご要望・お問い合わせ</span></footer>
 </div>
 <script src="./assets/contact.js" defer></script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 </body>
 </html>

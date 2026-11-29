@@ -11,6 +11,17 @@
   var message = form.elements.message;
   var count = document.getElementById("count");
   var formBody = document.getElementById("form-body");
+  var widget = form.querySelector(".cf-turnstile");
+
+  // Turnstile のコールバック（api.js より先にこのファイルが実行されるよう、両方 defer で読み込む）
+  // 確認が終わったらチェック欄を隠す（「成功しました！」を残さない）
+  window.fudeyaTurnstileOk = function () {
+    if (widget) widget.hidden = true;
+  };
+  // 操作が必要な確認（チェック欄）が出るときだけ、見えるようにする
+  window.fudeyaTurnstileShow = function () {
+    if (widget) widget.hidden = false;
+  };
   var again = document.getElementById("again");
   var MAX = 2000;
 
@@ -63,6 +74,7 @@
 
   function resetTurnstile() {
     if (window.turnstile) {
+      if (widget) widget.hidden = false;
       try { window.turnstile.reset(); } catch (e) { /* ignore */ }
     }
   }
@@ -89,7 +101,7 @@
       return;
     }
     if (!data["cf-turnstile-response"]) {
-      showStatus("ng", "迷惑な送信を防ぐための確認が、まだ終わっていません。数秒待つか、確認の欄が表示されていれば操作してから、もう一度「送信する」を押してください。");
+      showStatus("ng", "準備中です。数秒待ってから、もう一度「送信する」を押してください。");
       return;
     }
 
