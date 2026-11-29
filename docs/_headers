@@ -10,3 +10,9 @@
 # Old README is not part of the public site
 /README.txt
   X-Robots-Tag: noindex
+
+# お問い合わせページだけ、Turnstile（challenges.cloudflare.com）と API への送信を許可する。
+# 上の /* の CSP と値がカンマでつながらないよう、いったん外してから付け直す（! の行が先）。
+/contact
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.fudeya-bunzo.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
