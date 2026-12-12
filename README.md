@@ -14,17 +14,17 @@
 
 ## ダウンロード
 
-[Releases](../../releases/latest) から `fudeya-bunzo-1.1.2-windows-x64.zip` をダウンロードしてください。
+[Releases](../../releases/latest) から `fudeya-bunzo-1.1.3-windows-x64.zip` をダウンロードしてください。
 
-| 版 | 1.1.2 |
+| 版 | 1.1.3 |
 |---|---|
 | 対応 OS | Windows 11（64 ビット） |
-| SHA256 | `84c5255dad1c418cc52979f4e16734a1a6765f28723e0fb094ee0a582fbe4c03` |
+| SHA256 | `57d6fd6e252806fa6b2429f50eaa21ee9d32bf66fec215fe75799b46e4dee159` |
 
 SHA256 は、PowerShell で次のように確かめられます（表の値と同じなら、ダウンロードしたファイルは配布したものと同じです）。
 
 ```powershell
-Get-FileHash .\fudeya-bunzo-1.1.2-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\fudeya-bunzo-1.1.3-windows-x64.zip -Algorithm SHA256
 ```
 
 ## 使い始め方
